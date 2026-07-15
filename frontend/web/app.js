@@ -3,12 +3,18 @@ const gridEl = document.getElementById('foodGrid');
 const searchInput = document.getElementById('searchInput');
 const searchButton = document.getElementById('searchButton');
 
+const DEFAULT_API_BASE = 'https://smart-fruitveg-nutrition-guide.onrender.com';
+
 function getApiBase() {
   const params = new URLSearchParams(window.location.search);
   if (params.get('api')) return params.get('api');
 
   const hostname = window.location.hostname;
   const protocol = window.location.protocol;
+
+  if (window.__API_BASE__) {
+    return window.__API_BASE__;
+  }
 
   if (hostname.includes('.app.github.dev')) {
     if (hostname.includes('-8002.')) {
@@ -22,7 +28,7 @@ function getApiBase() {
     }
   }
 
-  return 'http://127.0.0.1:8002';
+  return DEFAULT_API_BASE;
 }
 
 async function loadFoods(query = '') {
@@ -36,7 +42,7 @@ async function loadFoods(query = '') {
     statusEl.textContent = foods.length ? `Showing ${foods.length} food items` : 'No foods found';
   } catch (error) {
     statusEl.textContent = 'Could not connect to the nutrition API.';
-    gridEl.innerHTML = '<p>Make sure the backend is running on port 8000.</p>';
+    gridEl.innerHTML = '<p>Check that the backend is available and try again.</p>';
   }
 }
 
